@@ -153,10 +153,10 @@ class ParseDotenvDirectoryTestCase(unittest.TestCase):
         read_dotenv(self.dotenv_dir)
         self.assertEqual(os.environ.get('DOTENV'), 'true')
 
-    def test_does_not_expand_lowercase_variables(self):
-        env = parse_dotenv('PASSWORD="foo$bar"')
-        self.assertEqual(env, {'PASSWORD': 'foo$bar'})
+    def test_expands_lowercase_and_mixed_case_variables(self):
+        env = parse_dotenv('db_host=a\nApp_Name=b\nFOO=${db_host}/$App_Name')
+        self.assertEqual(env['FOO'], 'a/b')
 
-    def test_expands_uppercase_variables_in_password_like_values(self):
-        env = parse_dotenv("FOO=test\nPASSWORD=\"foo$FOO\"")
-        self.assertEqual(env, {'FOO': 'test', 'PASSWORD': 'footest'})
+    def test_keeps_dollar_sign_in_password(self):
+        for line in ("PASSWORD='foo$bar'", 'PASSWORD="foo\\$bar"'):
+            self.assertEqual(parse_dotenv(line), {'PASSWORD': 'foo$bar'})

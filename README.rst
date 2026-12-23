@@ -54,6 +54,13 @@ By default, variables that are already defined in the environment take
 precedence over those in your ``.env`` file.  To change this, call
 ``read_dotenv(override=True)``.
 
+Values can use other variables with ``${NAME}`` or ``$NAME``. Use single
+quotes to turn this off, for example if a password contains a ``$``:
+
+::
+
+    PASSWORD='foo$bar'
+
 Check out
 `tests.py <https://github.com/jpadilla/django-dotenv/blob/master/tests.py>`__
 to see all the supported formats that your ``.env`` can have.
